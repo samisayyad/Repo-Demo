@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block title %}Practice - AI Interview Assistant{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/styles/practice.css">
+{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="practice-main">
+        <div class="practice-intro">
+            <h2 class="practice-title">Practice Questions</h2>
+            <p class="practice-description">
+                Choose a computer science domain to test your knowledge with carefully curated MCQ questions.
+                Each domain contains 10 questions to help you prepare for technical interviews.
+            </p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading practice domains...</p>
+        </div>
+
+        <!-- Domains Grid -->
+        <div id="domainsGrid" class="domains-grid" style="display: none;">
+            <!-- Domains will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/scripts/practice.js"></script>
+{% endblock %}

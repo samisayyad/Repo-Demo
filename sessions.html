@@ -1,0 +1,210 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sessions - AI Interview Assistant{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-main">
+        <div class="dashboard-content">
+            <div class="welcome-section">
+                <h1 class="welcome-title">Interview Sessions</h1>
+                <p class="welcome-subtitle">Track your practice sessions and performance over time</p>
+            </div>
+
+            <div class="sessions-grid">
+                <div class="session-card">
+                    <div class="session-header">
+                        <h3>Recent Practice Session</h3>
+                        <span class="session-date">Today, 2:30 PM</span>
+                    </div>
+                    <div class="session-content">
+                        <div class="session-stats">
+                            <div class="stat">
+                                <span class="stat-label">Domain:</span>
+                                <span class="stat-value">Data Structures</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Questions:</span>
+                                <span class="stat-value">10</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Score:</span>
+                                <span class="stat-value success">85%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Duration:</span>
+                                <span class="stat-value">12 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="session-card">
+                    <div class="session-header">
+                        <h3>AI Questions Session</h3>
+                        <span class="session-date">Yesterday, 4:15 PM</span>
+                    </div>
+                    <div class="session-content">
+                        <div class="session-stats">
+                            <div class="stat">
+                                <span class="stat-label">Domain:</span>
+                                <span class="stat-value">Algorithms</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Questions:</span>
+                                <span class="stat-value">10</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Score:</span>
+                                <span class="stat-value warning">70%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Duration:</span>
+                                <span class="stat-value">15 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="session-card">
+                    <div class="session-header">
+                        <h3>Practice Session</h3>
+                        <span class="session-date">2 days ago, 6:45 PM</span>
+                    </div>
+                    <div class="session-content">
+                        <div class="session-stats">
+                            <div class="stat">
+                                <span class="stat-label">Domain:</span>
+                                <span class="stat-value">Operating Systems</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Questions:</span>
+                                <span class="stat-value">10</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Score:</span>
+                                <span class="stat-value success">92%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Duration:</span>
+                                <span class="stat-value">8 minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coming-soon-notice">
+                <div class="notice-content">
+                    <i class="fas fa-construction"></i>
+                    <h3>More Features Coming Soon!</h3>
+                    <p>We're working on advanced session tracking, detailed analytics, and performance insights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.session-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+    border: 1px solid var(--border-color);
+}
+
+.session-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.session-header h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.session-date {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.session-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-value {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.stat-value.success {
+    color: var(--success-color);
+}
+
+.stat-value.warning {
+    color: var(--warning-color);
+}
+
+.coming-soon-notice {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.notice-content i {
+    font-size: var(--font-size-3xl);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.notice-content h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.notice-content p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+}
+</style>
+{% endblock %}

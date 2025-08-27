@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block title %}Profile - AI Interview Assistant{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-main">
+        <div class="dashboard-content">
+            <div class="welcome-section">
+                <h1 class="welcome-title">Profile Settings</h1>
+                <p class="welcome-subtitle">Manage your account information and preferences</p>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span class="avatar-initials">
+                                {{ user.firstName[0] }}{{ user.lastName[0] }}
+                            </span>
+                        </div>
+                        <div class="profile-info">
+                            <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+                            <p>{{ user.email }}</p>
+                            <span class="member-since">Member since {{ user.created_at[:10] }}</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">Tests Completed</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">87%</div>
+                            <div class="stat-label">Average Score</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Questions Answered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Account Settings</h3>
+                    <form class="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" id="firstName" class="form-input" value="{{ user.firstName }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" id="lastName" class="form-input" value="{{ user.lastName }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" value="{{ user.email }}" readonly>
+                        </div>
+                        
+                        <div class="form-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Profile editing functionality will be available in a future update. For now, your information is displayed read-only.</p>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="preferences-section">
+                    <h3>Preferences</h3>
+                    <div class="preference-item">
+                        <label class="preference-label">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Email notifications for new features
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <label class="preference-label">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Weekly progress reports
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <label class="preference-label">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            Show detailed explanations
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-xl);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-initials {
+    color: white;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.profile-info h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-xs);
+}
+
+.profile-info p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    margin: 0 0 var(--spacing-sm);
+}
+
+.member-since {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.stat-box {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.stat-number {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.settings-section,
+.preferences-section {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-xl);
+}
+
+.settings-section h3,
+.preferences-section h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-lg);
+}
+
+.form-notice i {
+    color: #3b82f6;
+    font-size: var(--font-size-base);
+}
+
+.form-notice p {
+    color: #1e40af;
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.preference-item {
+    margin-bottom: var(--spacing-md);
+}
+
+.preference-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+}
+
+.preference-label input[type="checkbox"] {
+    display: none;
+}
+
+.preference-label .checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.preference-label input[type="checkbox"]:checked + .checkmark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.preference-label input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

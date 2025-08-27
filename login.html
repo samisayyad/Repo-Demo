@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Login - AI Interview Assistant{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-sidebar">
+        <div class="sidebar-content">
+            <div class="logo-container">
+                <h2 class="brand-name" data-text="Interview Assistant">Interview Assistant</h2>
+            </div>
+            <div class="sidebar-info">
+                <h3>Welcome back!</h3>
+                <p>Sign in to access your personalized interview preparation dashboard and continue improving your skills.</p>
+
+                <div class="feature-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <span>AI-powered question generation</span>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>Track your progress over time</span>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span>Practice with diverse question sets</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form-container">
+        <div class="auth-form">
+            <div class="form-header">
+                <h1>Sign In</h1>
+                <p>Enter your credentials to access your account</p>
+            </div>
+
+            <form class="form" id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="input-icon fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <i class="input-icon fas fa-lock"></i>
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    <span class="btn-text">Sign In</span>
+                    <div class="btn-loader" id="loginLoader">
+                        <div class="spinner"></div>
+                    </div>
+                </button>
+
+                <div class="form-divider">
+                    <span>or</span>
+                </div>
+
+                <button type="button" class="btn btn-social">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </button>
+
+                <p class="form-footer">
+                    Don't have an account? 
+                    <a href="/signup" class="auth-link">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/scripts/backend-auth.js"></script>
+{% endblock %}
